@@ -36,6 +36,8 @@ pub fn serialize_entry_bibtex(BibEntry, indent? : Int32) -> String
 
 pub fn serialize_ris(BibDatabase) -> String
 
+pub fn validate(BibDatabase) -> ValidationReport
+
 // Errors
 
 // Types and methods
@@ -128,6 +130,31 @@ pub(all) struct ParseResult {
   diagnostics : Array[ParseDiagnostic]
 }
 pub fn ParseResult::has_errors(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Error
+  Warning
+  Info
+}
+pub fn Severity::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationIssue {
+  cite_key : String
+  rule : String
+  severity : Severity
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationReport {
+  issues : Array[ValidationIssue]
+}
+pub fn ValidationReport::error_count(Self) -> Int32
+pub fn ValidationReport::format_text(Self) -> String
+pub fn ValidationReport::is_valid(Self) -> Bool
+pub fn ValidationReport::warning_count(Self) -> Int32
 
 // Type aliases
 

@@ -28,9 +28,13 @@ pub fn parse_authors(String) -> Array[Author]
 
 pub fn parse_bibtex(String) -> ParseResult
 
+pub fn parse_ris(String) -> ParseResult
+
 pub fn serialize_bibtex(BibDatabase, indent? : Int32) -> String
 
 pub fn serialize_entry_bibtex(BibEntry, indent? : Int32) -> String
+
+pub fn serialize_ris(BibDatabase) -> String
 
 // Errors
 

@@ -6,13 +6,25 @@ import {
 }
 
 // Values
+pub fn author_initials(String, with_dots? : Bool, with_spaces? : Bool) -> String
+
 pub fn decode_latex(String) -> String
 
 pub fn encode_latex(String) -> String
 
+pub fn format_authors_apa7(Array[Author]) -> String
+
+pub fn format_authors_chicago(Array[Author]) -> String
+
+pub fn format_authors_gbt7714(Array[Author]) -> String
+
+pub fn format_authors_ieee(Array[Author]) -> String
+
 pub fn normalize_doi(String) -> String
 
 pub fn normalize_title(String) -> String
+
+pub fn parse_authors(String) -> Array[Author]
 
 // Errors
 

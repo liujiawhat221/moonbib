@@ -6,6 +6,13 @@ import {
 }
 
 // Values
+pub fn decode_latex(String) -> String
+
+pub fn encode_latex(String) -> String
+
+pub fn normalize_doi(String) -> String
+
+pub fn normalize_title(String) -> String
 
 // Errors
 

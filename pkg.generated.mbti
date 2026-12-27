@@ -24,6 +24,10 @@ pub fn format_authors_gbt7714(Array[Author]) -> String
 
 pub fn format_authors_ieee(Array[Author]) -> String
 
+pub fn format_bibliography(BibDatabase, CitationStyle) -> String
+
+pub fn format_citation(BibEntry, CitationStyle, index? : Int32) -> String
+
 pub fn normalize_doi(String) -> String
 
 pub fn normalize_title(String) -> String
@@ -101,6 +105,14 @@ pub fn BibEntry::title(Self) -> String?
 pub fn BibEntry::url(Self) -> String?
 pub fn BibEntry::volume(Self) -> String?
 pub fn BibEntry::year(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CitationStyle {
+  Gbt7714
+  Ieee
+  Apa7
+  Chicago
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DedupReport {

@@ -10,7 +10,11 @@ pub fn author_initials(String, with_dots? : Bool, with_spaces? : Bool) -> String
 
 pub fn decode_latex(String) -> String
 
+pub fn deduplicate(BibDatabase) -> (BibDatabase, DedupReport)
+
 pub fn encode_latex(String) -> String
+
+pub fn find_duplicates(BibDatabase) -> Array[DuplicateGroup]
 
 pub fn format_authors_apa7(Array[Author]) -> String
 
@@ -35,6 +39,8 @@ pub fn serialize_bibtex(BibDatabase, indent? : Int32) -> String
 pub fn serialize_entry_bibtex(BibEntry, indent? : Int32) -> String
 
 pub fn serialize_ris(BibDatabase) -> String
+
+pub fn title_similarity(String, String) -> Double
 
 pub fn validate(BibDatabase) -> ValidationReport
 
@@ -95,6 +101,26 @@ pub fn BibEntry::title(Self) -> String?
 pub fn BibEntry::url(Self) -> String?
 pub fn BibEntry::volume(Self) -> String?
 pub fn BibEntry::year(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DedupReport {
+  groups : Array[DuplicateGroup]
+  removed_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DuplicateGroup {
+  primary_key : String
+  duplicate_keys : Array[String]
+  reason : DuplicateReason
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DuplicateReason {
+  SameCiteKey
+  SameDoi(String)
+  SimilarTitleAndYear(Double)
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum EntryType {

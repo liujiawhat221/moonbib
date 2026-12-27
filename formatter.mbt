@@ -424,21 +424,16 @@ fn format_apa7(entry : BibEntry) -> String {
     }
     _ => ()
   }
+  let base = trim_ws(sb.to_string())
   match entry.doi() {
-    Some(d) if trim_ws(d).length() > 0 => {
-      sb.write_string(" https://doi.org/")
-      sb.write_string(normalize_doi(d))
-    }
+    Some(d) if trim_ws(d).length() > 0 =>
+      base + " https://doi.org/" + normalize_doi(d)
     _ =>
       match entry.url() {
-        Some(u) if trim_ws(u).length() > 0 => {
-          sb.write_char(' ')
-          sb.write_string(trim_ws(u))
-        }
-        _ => ()
+        Some(u) if trim_ws(u).length() > 0 => base + " " + trim_ws(u)
+        _ => base
       }
   }
-  trim_ws(sb.to_string())
 }
 
 ///|

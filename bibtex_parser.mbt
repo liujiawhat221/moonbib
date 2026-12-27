@@ -420,11 +420,13 @@ pub fn parse_bibtex(input : String) -> ParseResult {
             )
         }
         // Parse field = value pairs
+        let mut entry_closed = false
         while !scanner.eof() {
           scanner.skip_ws_and_comments()
           match scanner.peek() {
             Some(c) if c == close_ch => {
               ignore(scanner.advance())
+              entry_closed = true
               break
             }
             Some(',') => {
@@ -435,6 +437,7 @@ pub fn parse_bibtex(input : String) -> ParseResult {
               scanner.add_error(
                 "missing closing delimiter for entry '" + cite_key + "'",
               )
+              entry_closed = true
               break
             }
             Some(_) => {
@@ -463,18 +466,17 @@ pub fn parse_bibtex(input : String) -> ParseResult {
                 Some(',') => ignore(scanner.advance())
                 Some(c) if c == close_ch => {
                   ignore(scanner.advance())
+                  entry_closed = true
                   break
                 }
                 _ => ()
               }
             }
-            None => {
-              scanner.add_error(
-                "unexpected EOF inside entry '" + cite_key + "'",
-              )
-              break
-            }
+            None => break
           }
+        }
+        if !entry_closed {
+          scanner.add_error("unexpected EOF inside entry '" + cite_key + "'")
         }
         db.add_entry(entry)
       }
@@ -539,7 +541,7 @@ pub fn serialize_bibtex(db : BibDatabase, indent~ : Int32 = 2) -> String {
   for k, _ in db.strings {
     string_keys.push(k)
   }
-  string_keys.sort()
+  string_keys.sort_by(fn(a, b) { lex_compare(a, b) })
   for k in string_keys {
     match db.strings.get(k) {
       Some(v) => {

@@ -3,6 +3,7 @@ package "liujiawhat221/moonbib"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -13,6 +14,14 @@ pub fn decode_latex(String) -> String
 pub fn deduplicate(BibDatabase) -> (BibDatabase, DedupReport)
 
 pub fn encode_latex(String) -> String
+
+pub fn entry_to_csl_json(BibEntry) -> @json.Json
+
+pub fn filter_by_author(BibDatabase, String) -> BibDatabase
+
+pub fn filter_by_type(BibDatabase, EntryType) -> BibDatabase
+
+pub fn filter_by_year_range(BibDatabase, Int32, Int32) -> BibDatabase
 
 pub fn find_duplicates(BibDatabase) -> Array[DuplicateGroup]
 
@@ -38,13 +47,19 @@ pub fn parse_bibtex(String) -> ParseResult
 
 pub fn parse_ris(String) -> ParseResult
 
+pub fn search_entries(BibDatabase, String) -> BibDatabase
+
 pub fn serialize_bibtex(BibDatabase, indent? : Int32) -> String
 
 pub fn serialize_entry_bibtex(BibEntry, indent? : Int32) -> String
 
 pub fn serialize_ris(BibDatabase) -> String
 
+pub fn sort_entries(BibDatabase, SortKey) -> BibDatabase
+
 pub fn title_similarity(String, String) -> Double
+
+pub fn to_csl_json(BibDatabase, indent? : Int32) -> String
 
 pub fn validate(BibDatabase) -> ValidationReport
 
@@ -176,6 +191,15 @@ pub(all) enum Severity {
   Info
 }
 pub fn Severity::label(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SortKey {
+  CiteKey
+  YearDesc
+  YearAsc
+  Author
+  Title
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ValidationIssue {

@@ -1,0 +1,105 @@
+// Generated file, DON'T EDIT IT
+package "liujiawhat221/moonbib"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Author {
+  family : String
+  given : String
+  particle : String
+  suffix : String
+}
+pub fn Author::full_name(Self) -> String
+pub fn Author::is_cjk(Self) -> Bool
+pub fn Author::new(String, given? : String, particle? : String, suffix? : String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BibDatabase {
+  entries : Array[BibEntry]
+  strings : Map[String, String]
+  preambles : Array[String]
+  comments : Array[String]
+}
+pub fn BibDatabase::add_entry(Self, BibEntry) -> Unit
+pub fn BibDatabase::find_by_key(Self, String) -> BibEntry?
+pub fn BibDatabase::is_empty(Self) -> Bool
+pub fn BibDatabase::keys(Self) -> Array[String]
+pub fn BibDatabase::len(Self) -> Int32
+pub fn BibDatabase::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BibEntry {
+  entry_type : EntryType
+  cite_key : String
+  fields : Map[String, String]
+  field_order : Array[String]
+  line : Int32
+}
+pub fn BibEntry::abstract_text(Self) -> String?
+pub fn BibEntry::authors_raw(Self) -> String?
+pub fn BibEntry::booktitle(Self) -> String?
+pub fn BibEntry::clone(Self) -> Self
+pub fn BibEntry::doi(Self) -> String?
+pub fn BibEntry::editor(Self) -> String?
+pub fn BibEntry::get(Self, String) -> String?
+pub fn BibEntry::has(Self, String) -> Bool
+pub fn BibEntry::institution(Self) -> String?
+pub fn BibEntry::journal(Self) -> String?
+pub fn BibEntry::keywords(Self) -> String?
+pub fn BibEntry::new(EntryType, String, line? : Int32) -> Self
+pub fn BibEntry::number(Self) -> String?
+pub fn BibEntry::pages(Self) -> String?
+pub fn BibEntry::publisher(Self) -> String?
+pub fn BibEntry::school(Self) -> String?
+pub fn BibEntry::set(Self, String, String) -> Unit
+pub fn BibEntry::title(Self) -> String?
+pub fn BibEntry::url(Self) -> String?
+pub fn BibEntry::volume(Self) -> String?
+pub fn BibEntry::year(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EntryType {
+  Article
+  Book
+  InProceedings
+  InCollection
+  PhdThesis
+  MastersThesis
+  TechReport
+  Misc
+  Unpublished
+  Proceedings
+  Booklet
+  Manual
+  Other(String)
+}
+pub fn EntryType::csl_type(Self) -> String
+pub fn EntryType::from_string(String) -> Self
+pub fn EntryType::gbt7714_code(Self) -> String
+pub fn EntryType::to_bibtex_name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseDiagnostic {
+  line : Int32
+  column : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseResult {
+  database : BibDatabase
+  diagnostics : Array[ParseDiagnostic]
+}
+pub fn ParseResult::has_errors(Self) -> Bool
+
+// Type aliases
+
+// Traits

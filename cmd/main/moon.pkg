@@ -1,0 +1,5 @@
+// import {
+//   "liujiawhat221/moonbib" @lib,
+// }
+
+pkgtype(kind: "executable")

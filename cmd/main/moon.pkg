@@ -1,5 +1,6 @@
-// import {
-//   "liujiawhat221/moonbib" @lib,
-// }
+import {
+  "liujiawhat221/moonbib",
+  "moonbitlang/core/env",
+}
 
 pkgtype(kind: "executable")

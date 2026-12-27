@@ -1,0 +1,15 @@
+TY  - JOUR
+ID  - he2016resnet
+AU  - He, Kaiming
+AU  - Zhang, Xiangyu
+AU  - Ren, Shaoqing
+AU  - Sun, Jian
+TI  - Deep Residual Learning for Image Recognition
+JF  - IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+PY  - 2016
+SP  - 770
+EP  - 778
+DO  - 10.1109/CVPR.2016.90
+KW  - deep learning
+KW  - residual network
+ER  -

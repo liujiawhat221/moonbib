@@ -56,7 +56,11 @@ fn format_gbt7714(entry : BibEntry, index : Int32) -> String {
   let author_str = format_authors_gbt7714(authors)
   if author_str.length() > 0 {
     sb.write_string(author_str)
-    sb.write_string(". ")
+    if author_str.has_suffix(".") {
+      sb.write_char(' ')
+    } else {
+      sb.write_string(". ")
+    }
   }
   let title = clean_field(entry, "title")
   let doc_code = entry.entry_type.gbt7714_code()
